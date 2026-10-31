@@ -8,7 +8,7 @@
 # Environment
 set -gx EDITOR micro
 set -gx VISUAL visual-studio-code-git
-set -gx STARSHIP_CONFIG ~/.config/starship.toml
+set -gx STARSHIP_CONFIG ~/.config/starship/starship.toml
 
 set -gx TERM xterm-kitty
 set -gx COLORTERM truecolor
