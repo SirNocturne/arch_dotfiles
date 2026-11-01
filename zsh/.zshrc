@@ -13,3 +13,5 @@ compinit
 export STARSHIP_CONFIG=~/.config/startship/starship.toml
 
 eval "$(starship init zsh)"
+
+source /home/glofink/.config/broot/launcher/bash/br

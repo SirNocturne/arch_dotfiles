@@ -6,8 +6,8 @@
 # ---------------------------------------
 
 # Environment
-set -gx EDITOR micro
-set -gx VISUAL visual-studio-code-git
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 set -gx STARSHIP_CONFIG ~/.config/starship/starship.toml
 
 set -gx TERM xterm-kitty
@@ -67,6 +67,9 @@ if not set -q FLATPAK_PATHS
     set -gx FLATPAK_PATHS (flatpak --installations)
 end
 
+# Disable fish greeting
+set fish_greeting
+
 starship init fish | source
 enable_transience
 function starship_transient_prompt_func
@@ -77,3 +80,5 @@ function starship_transient_rprompt_func
     starship module custom.transient_time
 end
 zoxide init fish | source
+
+fastfetch

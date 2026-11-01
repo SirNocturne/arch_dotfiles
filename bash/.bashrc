@@ -13,3 +13,5 @@ EDITOR="/usr/bin/nvim"
 VISUAL="/usr/bin/nvim"
 
 eval "$(starship init bash)"
+
+source /home/glofink/.config/broot/launcher/bash/br

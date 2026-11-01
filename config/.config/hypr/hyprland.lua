@@ -59,7 +59,7 @@ local menu = "hyprlauncher"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
-	hl.exec_cmd("waybar & hyprpaper & swaync")
+	hl.exec_cmd("waybar & hyprpaper & swaync & hypridle")
 end)
 
 -- hl.on("hyprland.start", function ()
@@ -74,6 +74,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("TERMINAL", terminal)
 
 -----------------------
 ----- PERMISSIONS -----
@@ -302,6 +303,14 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+hl.window_rule({
+	name = "gazelle-rule",
+	match = {
+		class = "Gazelle",
+		float = true,
+	},
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({
