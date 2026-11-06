@@ -10,8 +10,6 @@ zstyle :compinstall filename '/home/glofink/.zshrc'
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
-export STARSHIP_CONFIG=~/.config/startship/starship.toml
-
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 eval "$(starship init zsh)"
-
-source /home/glofink/.config/broot/launcher/bash/br
+fastfetch
