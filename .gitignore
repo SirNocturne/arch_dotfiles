@@ -83,4 +83,4 @@ __pycache__/
 venv/
 node_modules/
 
-
+.qmlls.ini
