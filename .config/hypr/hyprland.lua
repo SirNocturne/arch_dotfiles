@@ -14,6 +14,11 @@
 -- Create your files separately and then require them like this:
 -- require("myColors")
 
+-----------------
+---- Imports ----
+-----------------
+require("punkshell.theme")
+
 ------------------
 ---- MONITORS ----
 ------------------
@@ -41,6 +46,7 @@ hl.monitor({
 local terminal = "kitty"
 local fileManager = terminal .. ' --title "Yazi" -e yazi'
 local menu = "hyprlauncher"
+local browser = "firefox"
 
 -------------------
 ---- AUTOSTART ----
@@ -89,55 +95,55 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -----------------------
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
-hl.config({
-	general = {
-		gaps_in = 5,
-		gaps_out = 20,
-
-		border_size = 2,
-
-		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
-		},
-
-		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-		resize_on_border = false,
-
-		-- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-		allow_tearing = false,
-
-		layout = "dwindle",
-	},
-
-	decoration = {
-		rounding = 10,
-		rounding_power = 2,
-
-		-- Change transparency of focused and unfocused windows
-		active_opacity = 1.0,
-		inactive_opacity = 1.0,
-
-		shadow = {
-			enabled = true,
-			range = 4,
-			render_power = 3,
-			color = 0xee1a1a1a,
-		},
-
-		blur = {
-			enabled = true,
-			size = 3,
-			passes = 1,
-			vibrancy = 0.1696,
-		},
-	},
-
-	animations = {
-		enabled = true,
-	},
-})
-
+-- hl.config({
+-- 	general = {
+-- 		gaps_in = 5,
+-- 		gaps_out = 20,
+--
+-- 		border_size = 2,
+--
+-- 		col = {
+-- 			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+-- 			inactive_border = "rgba(595959aa)",
+-- 		},
+--
+-- 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+-- 		resize_on_border = false,
+--
+-- 		-- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
+-- 		allow_tearing = false,
+--
+-- 		layout = "dwindle",
+-- 	},
+--
+-- 	decoration = {
+-- 		rounding = 10,
+-- 		rounding_power = 2,
+--
+-- 		-- Change transparency of focused and unfocused windows
+-- 		active_opacity = 1.0,
+-- 		inactive_opacity = 1.0,
+--
+-- 		shadow = {
+-- 			enabled = true,
+-- 			range = 4,
+-- 			render_power = 3,
+-- 			color = 0xee1a1a1a,
+-- 		},
+--
+-- 		blur = {
+-- 			enabled = true,
+-- 			size = 3,
+-- 			passes = 1,
+-- 			vibrancy = 0.1696,
+-- 		},
+-- 	},
+--
+-- 	animations = {
+-- 		enabled = true,
+-- 	},
+-- })
+--
 -- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
@@ -280,6 +286,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -385,3 +392,70 @@ hl.window_rule({
 	move = "20 monitor_h-120",
 	float = true,
 })
+
+-----------------------------------------
+---- FLOAT BROWSER EXTENSION WINDOWS ----
+-----------------------------------------
+hl.on("window.open", function(w)
+	if w.class ~= "firefox" then
+		return
+	end
+	if w.initial_title ~= "Mozilla Firefox" then
+		return
+	end
+
+	local ff_windows = hl.get_windows({ class = "firefox" })
+	if #ff_windows <= 1 then
+		return
+	end
+
+	hl.dispatch(hl.dsp.window.float({ action = "set", window = w }))
+
+	local sub
+	sub = hl.on("window.title", function(tw)
+		if tw.address ~= w.address then
+			return
+		end
+		if
+			tw.title == ""
+			or tw.title == "Mozilla Firefox"
+			or tw.title == "about:blank"
+			or tw.title:match("^about:.*Mozilla Firefox$")
+		then
+			return
+		end
+
+		sub:remove()
+
+		if tw.title:match("^Extension:") then
+			hl.dispatch(hl.dsp.window.resize({ x = 800, y = 600, window = tw }))
+			hl.dispatch(hl.dsp.window.center({ window = tw }))
+			hl.dispatch(hl.dsp.focus({ window = tw }))
+		else
+			hl.dispatch(hl.dsp.window.float({ action = "unset", window = tw }))
+		end
+	end)
+end)
+
+-----------------------------------
+---- CLOSE ALL WINDOWS AT ONCE ----
+-----------------------------------
+local function closeAllWindows()
+	local windows = hl.get_windows()
+
+	for _, w in pairs(windows) do
+		hl.dispatch(hl.dsp.window.close({ window = w }))
+	end
+end
+
+local function closeAllWindowsCurrentWorkspace()
+	local cws = hl.get_active_workspace()
+	local windows = hl.get_windows({ workspace = cws })
+
+	for _, w in pairs(windows) do
+		hl.dispatch(hl.dsp.window.close({ window = w }))
+	end
+end
+
+hl.bind(mainMod .. "+ BackSpace", closeAllWindowsCurrentWorkspace)
+hl.bind(mainMod .. "+ Delete", closeAllWindows)
