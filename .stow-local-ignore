@@ -1,0 +1,9 @@
+.DS_Store
+.gitconfig
+.gitignore
+.git
+README.md
+LICENSE
+
+backup/
+tmp_config.json

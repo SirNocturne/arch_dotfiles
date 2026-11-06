@@ -1,0 +1,86 @@
+# ==============================================================================
+# Comprehensive .gitignore for Arch Linux Dotfiles
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# System & Package Management
+# ------------------------------------------------------------------------------
+# Ignore any accidental pacman cache packages or local package builds
+*.pkg.tar.zst
+*.src.tar.gz
+/pkg/
+/src/
+.local
+.cache
+.history
+
+# ------------------------------------------------------------------------------
+# Core Cache & Runtime Files (Often buried inside app configs)
+# ------------------------------------------------------------------------------
+.cache
+.serverauth.*
+.Xauthority
+.xsession-errors
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# ------------------------------------------------------------------------------
+# Security & Sensitive Data (NEVER commit these)
+# ------------------------------------------------------------------------------
+# SSH private keys (explicitly allow public keys if desired)
+.ssh/*
+!.ssh/*.pub
+
+# GPG and credentials
+.gnupg/
+.netrc
+*.pem
+*.key
+*token*
+*secret*
+.env
+
+# Shell histories (can contain plain-text passwords)
+.bash_history
+.zsh_history
+.python_history
+.lesshst
+
+# ------------------------------------------------------------------------------
+# Application-Specific Trimesters to Avoid
+# ------------------------------------------------------------------------------
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Electron app GPU/Session caches (e.g., Discord, VS Code, Spotify)
+.config/*/GPUCache/
+.config/*/Cache/
+.config/*/CachedData/
+.config/*/Local Storage/
+.config/*/Session Storage/
+
+# Fontconfig cache if dumped locally
+.fontconfig/
+
+# ------------------------------------------------------------------------------
+# Extension / Plugin Managers (Let the app reinstall them on a new machine)
+# ------------------------------------------------------------------------------
+# Vim/Neovim plugin directories (track your init.lua / vimrc instead)
+.config/nvim/.repro/
+.local/share/nvim/site/pack/
+
+# tmux plugins
+.tmux/plugins/
+
+# ------------------------------------------------------------------------------
+# Build Tooling & Environment Management
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+node_modules/
+
+
