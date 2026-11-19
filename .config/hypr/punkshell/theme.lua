@@ -1,14 +1,19 @@
 local colors = require("punkshell.colors")
+local c = require("colors")
+
+local function rgba(hex, alpha)
+	return "rgba(" .. hex .. (alpha or "ff") .. ")"
+end
 
 -----------------------
 ---- LOOK AND FEEL ----
 -----------------------
 hl.config({
 	general = {
-		border_size = 1,
+		border_size = 2,
 		col = {
-			inactive_border = colors.background_alt,
-			active_border = colors.red,
+			inactive_border = rgba(c.outline),
+			active_border = { colors = { rgba(c.primary), rgba(c.secondary) }, angle = 45 },
 		},
 		gaps_in = 4,
 		gaps_out = 4,
@@ -32,5 +37,8 @@ hl.config({
 			enabled = false,
 		},
 		dim_inactive = false,
+	},
+	cursor = {
+		default_monitor = "DP-2",
 	},
 })

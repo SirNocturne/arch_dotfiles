@@ -84,3 +84,5 @@ venv/
 node_modules/
 
 .qmlls.ini
+.config/hypr/colors.lua
+.config/kitty/colors.conf
